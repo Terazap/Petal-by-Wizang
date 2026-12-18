@@ -1,0 +1,19 @@
+name = "burnguard-edge"
+main = "src/index.ts"
+compatibility_date = "2026-12-17"
+
+[[kv_namespaces]]
+binding = "BG_KV"
+id = "91ff04c632734b2b992c260f9bef202d"
+preview_id = "91ff04c632734b2b992c260f9bef202d"
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 1
+
+[vars]
+ENVIRONMENT = "production"

@@ -1,0 +1,7 @@
+Remember these rules while building always okay?:
+1. The main product will be on /app subdomain while the marketing pages like landing page will be on main root domain /. So that when we are updating the marketing site, the app continues to work.
+2. We never touch any working functionality or feature in order to build a new or on top of it features.
+3. We always break each phases into parts and should build focused phase by phase not building everything at once neither two phases at once.
+4. We always build -> verify -> push -> Distribution -> Repeat.
+5. We use the tech stack that is mentioned in the docs. Nothing else.
+6. We always read the documentation of the tech stacks that we using before using or implementing it in our project because reading the docs thoroughly gives clear view of how to implement the tech.

@@ -1,0 +1,38 @@
+Before starting to part 3
+
+
+
+Because I have decided to give it this name - Petal by Wizang [Where we only show Petal everywhere, except footer copyright notice section and official social pages okay]
+
+
+
+*Important for you is that you should after installing all these blocks that I am giving you below, you should check the required dependencies and then you should install them okay?
+
+
+
+Redesign the marketing page:
+
+Hero - npx shadcn@latest add hero-39
+
+Announcement - npx shadcn@latest add https://registry.watermelon.sh/r/announcement-4.json
+
+Auth - npx shadcn@latest add https://registry.watermelon.sh/r/auth-09.json
+
+Bento - npx shadcn@latest add https://registry.watermelon.sh/r/bento-02.json
+
+CTA - npx shadcn@latest add https://registry.watermelon.sh/r/cta-1.json
+
+Error (404) - npx shadcn@latest add https://registry.watermelon.sh/r/error-3.json
+
+FAQ - npx shadcn@latest add https://registry.watermelon.sh/r/faq-6.json
+Feature - npx shadcn@latest add https://registry.watermelon.sh/r/feature-4.json
+Footer - npx shadcn@latest add https://registry.watermelon.sh/r/footer-10.json
+Intergrations - npx shadcn@latest add https://registry.watermelon.sh/r/integrations-2.json
+Navigation - npx shadcn@latest add https://registry.watermelon.sh/r/navigation-5.json
+Notification - npx shadcn@latest add https://registry.watermelon.sh/r/notification-4.json
+Pricing - npx shadcn@latest add https://registry.watermelon.sh/r/pricing-1.json
+API request Quota Widget - npx shadcn@latest add https://registry.watermelon.sh/r/widget-1.json
+Daily Expense graph - npx shadcn@latest add https://registry.watermelon.sh/r/widget-3.json
+
+Use this landing page template with the above components:
+npx shadcn@latest add landing-01
