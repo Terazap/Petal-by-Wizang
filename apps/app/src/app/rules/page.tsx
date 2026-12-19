@@ -11,20 +11,18 @@ export default async function RulesPage({ searchParams }: PageProps) {
   return (
     <ProtectedDashboard projectId={sp.projectId}>
       {({ activeProject, envStatus }) => (
-        <div className="space-y-6">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight text-white">
-              Edge Rules ({activeProject.name})
-            </h1>
+        <>
+          <div className="flex flex-col gap-1.5">
+            <h1 className="text-2xl font-semibold tracking-tight text-white">Rules</h1>
             <p className="text-sm text-zinc-400">
-              Changes persist in Neon Postgres and push immediately to Cloudflare Workers KV.
+              Choose which sign-ups and AI requests {activeProject.name} should block.
             </p>
           </div>
           <RulesClient
             project={activeProject}
             kvSyncConfigured={envStatus.cloudflareKv}
           />
-        </div>
+        </>
       )}
     </ProtectedDashboard>
   );

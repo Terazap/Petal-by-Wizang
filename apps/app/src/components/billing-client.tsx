@@ -2,10 +2,8 @@
 
 import { useState } from "react";
 import posthog from "posthog-js";
-import { Check, Loader2, Sparkles } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { Check, CheckCircle2, CreditCard, Loader2, Package } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { PLAN_DEFINITIONS, type CheckoutPlanOption } from "@/lib/plans";
 import type { PlanTier } from "@/lib/types";
@@ -31,6 +29,7 @@ export function BillingClient({
   const [error, setError] = useState<string | null>(null);
 
   const usedPct = Math.min(100, Math.round((checksCount / Math.max(1, monthlyLimit)) * 100));
+  const currentMeta = PLAN_DEFINITIONS[currentPlan];
   const plans = [
     PLAN_DEFINITIONS.free,
     PLAN_DEFINITIONS.founding,
@@ -43,9 +42,11 @@ export function BillingClient({
     setError(null);
 
     try {
-      posthog.capture("checkout_started", { plan });
+      if (posthog.__loaded) {
+        posthog.capture("checkout_started", { plan });
+      }
     } catch {
-      // Ignore
+      // Ignore analytics errors
     }
 
     try {
@@ -56,93 +57,104 @@ export function BillingClient({
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Failed to start checkout.");
+        setError(data.error || "Could not start checkout. Please try again.");
         return;
       }
       if (data.checkoutUrl) {
         window.location.assign(data.checkoutUrl);
       }
     } catch {
-      setError("Network error initializing Dodo checkout.");
+      setError("Network error starting checkout. Please try again.");
     } finally {
       setLoadingPlan(null);
     }
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {checkoutSuccess && (
-        <div className="border-primary/40 bg-primary/10 text-primary rounded-lg border px-4 py-3 text-sm font-medium">
-          Payment received! Your Petal quota upgrades automatically via the Dodo webhook.
+        <div className="border-primary/35 bg-primary/10 text-primary flex items-center gap-2 rounded-xl border px-4 py-3 text-sm font-medium">
+          <CheckCircle2 className="size-4 shrink-0" />
+          Payment received. Your plan will update automatically in a moment.
         </div>
       )}
 
       {!dodoConfigured && (
-        <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
-          Dodo checkout keys (<code className="font-mono">DODO_PAYMENTS_API_KEY</code> &amp; product IDs) are not yet configured in <code className="font-mono">apps/app/.env.local</code>.
+        <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
+          Checkout is currently unavailable. Please try again later.
         </div>
       )}
 
       {error && (
-        <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs text-red-300">
+        <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs text-red-300">
           {error}
         </div>
       )}
 
-      <Card className="border-white/10 bg-[#141418]">
-        <CardHeader className="flex flex-row items-center justify-between">
-          <div>
-            <CardTitle className="text-lg text-white">
-              Current Plan: {PLAN_DEFINITIONS[currentPlan].label}
-            </CardTitle>
-            <CardDescription className="text-zinc-400">
-              {checksCount.toLocaleString()} / {monthlyLimit.toLocaleString()} monthly edge checks used ({usedPct}%)
-            </CardDescription>
+      <div className="space-y-4">
+        <div className="flex items-center gap-2">
+          <CreditCard className="size-4 text-zinc-400" />
+          <h2 className="font-medium text-white">Current plan</h2>
+        </div>
+
+        <div className="rounded-xl bg-sidebar/90 p-1 pb-3">
+          <div className="space-y-4 rounded-lg bg-card p-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <div className="flex items-baseline gap-2.5">
+                <p className="text-lg font-semibold text-white">{currentMeta.label}</p>
+                <span className="text-sm text-zinc-400">
+                  {currentMeta.priceLabel} {currentMeta.periodLabel}
+                </span>
+              </div>
+              <span className="font-mono text-xs text-zinc-400">
+                {checksCount.toLocaleString()} / {monthlyLimit.toLocaleString()} checks ({usedPct}%)
+              </span>
+            </div>
+            <Progress value={usedPct} className="h-2 bg-white/10" />
           </div>
-          <Badge className="bg-primary text-primary-foreground font-mono uppercase">
-            {currentPlan}
-          </Badge>
-        </CardHeader>
-        <CardContent>
-          <Progress value={usedPct} className="h-2" />
-        </CardContent>
-      </Card>
+          <p className="px-4 pt-2.5 text-xs text-zinc-400">
+            Up to {currentMeta.maxProjects} project{currentMeta.maxProjects === 1 ? "" : "s"}{" "}
+            included on your current plan.
+          </p>
+        </div>
+      </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        {plans.map((p) => {
-          const isCurrent = p.id === currentPlan;
-          const isHighlighted = highlightedPlan === p.id || p.id === "founding";
-          const upgradeOption = p.id === "free" ? null : (p.id as CheckoutPlanOption);
+      <div className="border-t border-white/8" />
 
-          return (
-            <Card
-              key={p.id}
-              className={`flex flex-col border ${
-                isHighlighted
-                  ? "border-primary/50 bg-[#151812]"
-                  : "border-white/10 bg-[#141418]"
-              }`}
-            >
-              <CardHeader>
-                <div className="flex items-center justify-between gap-2">
-                  <CardTitle className="text-base text-white">{p.label}</CardTitle>
-                  {p.id === "founding" && (
-                    <Badge className="bg-primary/20 text-primary gap-1 text-[10px]">
-                      <Sparkles className="size-3" /> Popular
-                    </Badge>
-                  )}
+      <div className="space-y-4">
+        <div className="flex items-center gap-2">
+          <Package className="size-4 text-zinc-400" />
+          <h2 className="font-medium text-white">Plans</h2>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {plans.map((p) => {
+            const isCurrent = p.id === currentPlan;
+            const isHighlighted = highlightedPlan === p.id || p.id === "founding";
+            const upgradeOption = p.id === "free" ? null : (p.id as CheckoutPlanOption);
+
+            return (
+              <div
+                key={p.id}
+                className={`flex flex-col rounded-xl border p-5 ${
+                  isHighlighted
+                    ? "border-primary/40 bg-card"
+                    : "border-white/8 bg-sidebar/70"
+                }`}
+              >
+                <div className="mb-4">
+                  <h3 className="text-base font-semibold text-white">{p.label}</h3>
+                  <p className="mt-1 min-h-10 text-xs text-zinc-400">{p.description}</p>
                 </div>
-                <CardDescription className="min-h-10 text-xs text-zinc-400">
-                  {p.description}
-                </CardDescription>
-              </CardHeader>
 
-              <CardContent className="flex-1 space-y-4">
-                <div className="flex items-baseline gap-1">
-                  <span className="font-mono text-3xl font-bold text-white">{p.priceLabel}</span>
+                <div className="mb-4 flex items-baseline gap-1.5">
+                  <span className="font-mono text-2xl font-semibold text-white">
+                    {p.priceLabel}
+                  </span>
                   <span className="text-xs text-zinc-400">{p.periodLabel}</span>
                 </div>
-                <ul className="space-y-2 text-xs text-zinc-300">
+
+                <ul className="mb-5 flex-1 space-y-2 text-xs text-zinc-300">
                   {p.features.map((f) => (
                     <li key={f} className="flex items-start gap-2">
                       <Check className="text-primary mt-0.5 size-3.5 shrink-0" />
@@ -150,57 +162,58 @@ export function BillingClient({
                     </li>
                   ))}
                 </ul>
-              </CardContent>
 
-              <CardFooter>
                 {upgradeOption ? (
                   <Button
                     type="button"
-                    disabled={isCurrent || loadingPlan === upgradeOption}
+                    disabled={isCurrent || loadingPlan === upgradeOption || !dodoConfigured}
                     onClick={() => void startCheckout(upgradeOption)}
                     className={
                       isHighlighted
-                        ? "bg-primary text-primary-foreground w-full font-semibold"
-                        : "w-full border border-white/15 bg-white/5 text-white hover:bg-white/10"
+                        ? "bg-primary text-primary-foreground h-9 w-full font-semibold hover:bg-primary/90"
+                        : "h-9 w-full border border-white/12 bg-background text-white hover:bg-card-hover"
                     }
                   >
                     {loadingPlan === upgradeOption && (
                       <Loader2 className="mr-2 size-4 animate-spin" />
                     )}
-                    {isCurrent ? "Current Plan" : `Choose ${p.label}`}
+                    {isCurrent ? "Current plan" : `Choose ${p.label}`}
                   </Button>
                 ) : (
-                  <Button disabled variant="outline" className="w-full border-white/10">
-                    {isCurrent ? "Current Plan" : "Default Tier"}
+                  <Button
+                    disabled
+                    variant="outline"
+                    className="h-9 w-full border-white/10 text-xs"
+                  >
+                    {isCurrent ? "Current plan" : "Default plan"}
                   </Button>
                 )}
-              </CardFooter>
-            </Card>
-          );
-        })}
+              </div>
+            );
+          })}
+        </div>
       </div>
 
-      <Card className="border-white/10 bg-[#141418]">
-        <CardContent className="flex flex-col items-start justify-between gap-4 py-5 sm:flex-row sm:items-center">
-          <div>
-            <h3 className="text-base font-semibold text-white">
-              Done-For-You Hardening ($299 one-time)
-            </h3>
-            <p className="text-xs text-zinc-400">
-              We wire Petal sign-up validation, USD token caps, and burst ceilings into your Next.js AI app within 48 hours.
-            </p>
-          </div>
-          <Button
-            type="button"
-            disabled={loadingPlan === "setup"}
-            onClick={() => void startCheckout("setup")}
-            variant="outline"
-            className="shrink-0 border-white/20 hover:bg-white/10"
-          >
-            {loadingPlan === "setup" ? "Starting..." : "Book 48h Setup"}
-          </Button>
-        </CardContent>
-      </Card>
+      <div className="flex flex-col items-start justify-between gap-4 rounded-xl bg-card p-5 sm:flex-row sm:items-center">
+        <div>
+          <h3 className="text-base font-medium text-white">
+            Done-for-you setup ($299 one-time)
+          </h3>
+          <p className="mt-0.5 text-xs text-zinc-400">
+            We add sign-up checks, per-user spend caps, and rate limits to your app within 48
+            hours.
+          </p>
+        </div>
+        <Button
+          type="button"
+          disabled={loadingPlan === "setup" || !dodoConfigured}
+          onClick={() => void startCheckout("setup")}
+          variant="outline"
+          className="h-9 shrink-0 border-white/15 bg-background px-4 text-xs hover:bg-card-hover"
+        >
+          {loadingPlan === "setup" ? "Starting..." : "Book setup"}
+        </Button>
+      </div>
     </div>
   );
 }

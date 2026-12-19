@@ -2,16 +2,14 @@
 
 import React from "react";
 import { RiCloseFill } from "react-icons/ri";
-import { cn } from "@/lib/utils";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 export interface NotificationSource {
   name: string;
   initials: string;
-  avatar?: string;
 }
 
 export interface NotificationEvent {
@@ -20,7 +18,6 @@ export interface NotificationEvent {
   title: string;
   subtitle: string;
   timestamp: string;
-  unread?: boolean;
 }
 
 export interface NotificationGroup {
@@ -31,7 +28,6 @@ export interface NotificationGroup {
 
 export interface Notification4Props {
   title?: string;
-  countLabel?: string;
   groups?: NotificationGroup[];
   onDismiss?: () => void;
   className?: string;
@@ -39,104 +35,81 @@ export interface Notification4Props {
 
 const defaultGroups: NotificationGroup[] = [
   {
-    id: "edge-blocks",
-    label: "Blocked Sign-Ups",
+    id: "signups",
+    label: "Sign-ups",
     items: [
       {
         id: "disposable-domain",
-        source: { name: "Throwaway Shield", initials: "TX" },
+        source: { name: "Disposable domain", initials: "TX" },
         title: "Blocked fake@mailinator.com",
-        subtitle: "110K+ burner inbox list · 11ms",
+        subtitle: "Disposable domain · 11ms",
         timestamp: "Just now",
-        unread: true,
       },
       {
         id: "alias-strip",
-        source: { name: "Alias Normalizer", initials: "+G" },
-        title: "Stripped j.doe+trial5@gmail.com",
-        subtitle: "Matched canonical jdoe@gmail.com",
+        source: { name: "Alias matching", initials: "+G" },
+        title: "Grouped j.doe+trial5@gmail.com",
+        subtitle: "Matches jdoe@gmail.com",
         timestamp: "2m ago",
-        unread: true,
       },
       {
         id: "mx-missing",
-        source: { name: "MX Verifier", initials: "MX" },
+        source: { name: "Mail server check", initials: "MX" },
         title: "Rejected bot@fake-dns123.invalid",
-        subtitle: "Zero valid MX records found",
+        subtitle: "No mail server found",
         timestamp: "8m ago",
-        unread: true,
       },
     ],
   },
   {
-    id: "budget-guards",
-    label: "Token Caps",
+    id: "ai-usage",
+    label: "AI usage",
     items: [
       {
         id: "cap-warn",
-        source: { name: "Budget Cap", initials: "$$" },
-        title: "Halted gpt-4o loop at $0.15/mo",
-        subtitle: "Saved estimated $14.20 burst burn",
+        source: { name: "Spend cap", initials: "$" },
+        title: "Paused user_481 at $0.15",
+        subtitle: "Monthly free cap reached",
         timestamp: "14m ago",
-        unread: true,
       },
       {
-        id: "freeze-mode",
-        source: { name: "Emergency Freeze", initials: "EF" },
-        title: "450KB oversized prompt rejected",
-        subtitle: "Pre-LLM payload cap enforced",
+        id: "prompt-size",
+        source: { name: "Prompt limit", initials: "KB" },
+        title: "Rejected 450KB prompt",
+        subtitle: "Over prompt size limit",
         timestamp: "29m ago",
-        unread: true,
       },
     ],
   },
 ];
 
 export default function Notification4({
-  title = "Notifications",
-  countLabel,
+  title = "Recent blocks",
   groups = defaultGroups,
   onDismiss,
   className,
 }: Notification4Props) {
-  const unreadCount = groups.reduce(
-    (total, group) => total + group.items.filter((item) => item.unread).length,
-    0,
-  );
-
   return (
-    <section
-      className={cn(
-        "bg-background flex items-center justify-center",
-        className,
-      )}
-    >
-      <Card className="bg-muted w-full max-w-sm gap-0 rounded-3xl pb-2 ring-0">
-        <CardHeader className="flex flex-row items-center justify-between px-3">
-          <div className="flex items-center gap-1.5">
-            <h2 className="text-foreground text-base font-semibold tracking-tight">
-              {title}
-            </h2>
-            <Badge
-              variant="ghost"
-              className="text-primary hover:text-primary rounded-full text-xs font-medium tabular-nums"
-            >
-              {countLabel ?? `${unreadCount}+`}
-            </Badge>
-          </div>
+    <section className={cn("flex w-full max-w-sm items-center justify-center", className)}>
+      <Card className="w-full gap-0 rounded-3xl border-white/10 bg-[#141418] pb-3 ring-0">
+        <CardHeader className="flex flex-row items-center justify-between px-4 pb-2">
+          <h3 className="text-base font-semibold tracking-tight text-white">{title}</h3>
 
-          <Button
-            variant="ghost"
-            size="icon"
-            className="text-muted-foreground rounded-full"
-            aria-label="Close notifications"
-            onClick={onDismiss}
-          >
-            <RiCloseFill className="h-4 w-4" />
-          </Button>
+          {onDismiss && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              className="size-8 rounded-full text-zinc-400 hover:bg-white/10 hover:text-white"
+              aria-label="Hide recent blocks"
+              onClick={onDismiss}
+            >
+              <RiCloseFill className="size-4" />
+            </Button>
+          )}
         </CardHeader>
 
-        <CardContent className="space-y-2 px-2">
+        <CardContent className="space-y-2.5 px-2.5">
           {groups.map((group) => (
             <NotificationGroupCard key={group.id} group={group} />
           ))}
@@ -148,18 +121,14 @@ export default function Notification4({
 
 function NotificationGroupCard({ group }: { group: NotificationGroup }) {
   return (
-    <section className="bg-card overflow-hidden rounded-2xl">
-      <div className="px-5 pt-4">
-        <p className="text-muted-foreground text-sm font-medium">
-          {group.label}
-        </p>
+    <section className="overflow-hidden rounded-2xl border border-white/5 bg-[#101014]">
+      <div className="px-4 pt-3.5">
+        <p className="text-xs font-medium text-zinc-400">{group.label}</p>
       </div>
 
-      <div className="px-4 pt-2 pb-2">
+      <div className="px-3 pt-1.5 pb-2">
         {group.items.map((event) => (
-          <React.Fragment key={event.id}>
-            <NotificationEventRow event={event} />
-          </React.Fragment>
+          <NotificationEventRow key={event.id} event={event} />
         ))}
       </div>
     </section>
@@ -168,30 +137,19 @@ function NotificationGroupCard({ group }: { group: NotificationGroup }) {
 
 function NotificationEventRow({ event }: { event: NotificationEvent }) {
   return (
-    <article className="group hover:bg-muted/50 flex items-center gap-2 rounded-md px-1 py-1 transition-colors sm:gap-3">
-      <Avatar className="h-10 w-10 shrink-0 border-none ring-0">
-        <AvatarImage
-          src={event.source.avatar}
-          alt={event.source.name}
-          className="border-black/5 dark:border-white/5"
-        />
-        <AvatarFallback className="bg-muted text-muted-foreground text-xs font-semibold">
+    <article className="flex items-center gap-2.5 rounded-lg px-1.5 py-2 transition-colors hover:bg-white/[0.04]">
+      <Avatar className="size-9 shrink-0 border border-white/10 ring-0">
+        <AvatarFallback className="bg-white/5 text-[11px] font-semibold text-zinc-300">
           {event.source.initials}
         </AvatarFallback>
       </Avatar>
 
       <div className="min-w-0 flex-1">
-        <h3 className="text-foreground truncate text-sm font-medium">
-          {event.title}
-        </h3>
-        <p className="text-muted-foreground mt-0.5 truncate text-xs">
-          {event.subtitle}
-        </p>
+        <h4 className="truncate text-xs font-medium text-zinc-100">{event.title}</h4>
+        <p className="mt-0.5 truncate text-[11px] text-zinc-400">{event.subtitle}</p>
       </div>
 
-      <div className="flex shrink-0 items-center">
-        <span className="text-muted-foreground text-xs">{event.timestamp}</span>
-      </div>
+      <span className="shrink-0 text-[11px] text-zinc-500">{event.timestamp}</span>
     </article>
   );
 }

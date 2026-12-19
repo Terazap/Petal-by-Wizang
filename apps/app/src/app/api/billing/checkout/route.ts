@@ -13,7 +13,7 @@ export async function POST(req: NextRequest) {
 
   if (!isDodoConfigured()) {
     return NextResponse.json(
-      { error: "Dodo Payments is not configured yet (missing DODO_PAYMENTS_API_KEY)." },
+      { error: "Checkout is currently unavailable. Please try again later." },
       { status: 503 }
     );
   }
@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
     const productId = getDodoProductId(plan);
     if (!productId) {
       return NextResponse.json(
-        { error: `Missing Dodo product ID env var for plan: ${plan}.` },
+        { error: "This plan is currently unavailable. Please try again later." },
         { status: 503 }
       );
     }
@@ -56,7 +56,7 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     Sentry.captureException(err);
     return NextResponse.json(
-      { error: "Failed to initialize Dodo checkout session." },
+      { error: "Could not start checkout. Please try again." },
       { status: 500 }
     );
   }

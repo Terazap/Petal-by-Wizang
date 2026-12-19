@@ -8,27 +8,26 @@ export function Footer() {
       copyright="© 2026 Petal by Wizang. All rights reserved."
       contactEmail="support@petal.wizang.com"
       contactEmailHref="mailto:support@petal.wizang.com"
-      bannerTagline="Edge Trial & AI Shield"
-      bannerHeading="Ready to lock down disposable emails and runaway LLM bills?"
-      bannerCtaLabel="Get Free API Key"
+      bannerHeading="Stop paying for fake free trials and bot traffic."
+      bannerCtaLabel="Get free API key"
       bannerCtaHref={`${APP_URL}/sign-up`}
       linkColumns={[
         {
           title: "Product",
           links: [
-            { label: "Live Sandbox", href: "/#sandbox" },
-            { label: "Quota Widgets", href: "/#widgets" },
-            { label: "Savings Calculator", href: "/#roi" },
+            { label: "Sign-up checker", href: "/#sandbox" },
+            { label: "How it works", href: "/#how-it-works" },
             { label: "Pricing", href: "/pricing" },
+            { label: "Calculator", href: "/#roi" },
           ],
         },
         {
           title: "Developers",
           links: [
-            { label: "5-Min Docs", href: "/docs" },
-            { label: "Sign-Up API", href: "/docs" },
-            { label: "Budget Guard", href: "/docs" },
-            { label: "Auth Preview", href: "/auth" },
+            { label: "API docs", href: "/docs" },
+            { label: "Sign-up check", href: "/docs#check-signup" },
+            { label: "Spend cap", href: "/docs#check-budget" },
+            { label: "Usage reporting", href: "/docs#report-usage" },
           ],
         },
         {
@@ -36,8 +35,7 @@ export function Footer() {
           links: [
             { label: "Dashboard", href: APP_URL },
             { label: "Log in", href: `${APP_URL}/sign-in` },
-            { label: "Get Free Key", href: `${APP_URL}/sign-up` },
-            { label: "Founding Pass", href: "/pricing" },
+            { label: "Create account", href: `${APP_URL}/sign-up` },
           ],
         },
       ]}

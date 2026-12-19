@@ -14,11 +14,11 @@ export default async function KeysPage({ searchParams }: PageProps) {
       {async ({ activeProject }) => {
         const keys = await listProjectKeys(activeProject.id);
         return (
-          <div className="space-y-6">
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight text-white">API Keys</h1>
+          <>
+            <div className="flex flex-col gap-1.5">
+              <h1 className="text-2xl font-semibold tracking-tight text-white">API Keys</h1>
               <p className="text-sm text-zinc-400">
-                Issue and revoke Bearer project keys synced straight to the Cloudflare edge.
+                Create and revoke server keys for {activeProject.name}.
               </p>
             </div>
             <KeysClient
@@ -26,7 +26,7 @@ export default async function KeysPage({ searchParams }: PageProps) {
               projectName={activeProject.name}
               initialKeys={keys}
             />
-          </div>
+          </>
         );
       }}
     </ProtectedDashboard>

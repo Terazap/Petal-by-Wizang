@@ -3,7 +3,7 @@
 import { useState } from "react";
 import posthog from "posthog-js";
 import { Check, Copy } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import Button1 from "@/components/button-1";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { WORKER_URL } from "@/lib/config";
 
@@ -12,7 +12,7 @@ export async function POST(req: Request) {
   const { email } = await req.json();
   const ip = req.headers.get("x-forwarded-for") ?? undefined;
 
-  const shield = await fetch("${WORKER_URL}/v1/check-signup", {
+  const check = await fetch("${WORKER_URL}/v1/check-signup", {
     method: "POST",
     headers: {
       Authorization: \`Bearer \${process.env.PETAL_API_KEY}\`,
@@ -21,12 +21,12 @@ export async function POST(req: Request) {
     body: JSON.stringify({ email, ip }),
   }).then((r) => r.json());
 
-  if (!shield.allowed) {
+  if (!check.allowed) {
     return Response.json({ error: "Please use your primary email." }, { status: 403 });
   }
 
-  // Safe to create user + grant free AI credits
-  return Response.json({ ok: true, canonicalEmail: shield.canonicalEmail });
+  // Safe to create the user and grant free trial credits
+  return Response.json({ ok: true, canonicalEmail: check.canonicalEmail });
 }`;
 
 const BUDGET_SNIPPET = `// app/api/chat/route.ts
@@ -57,30 +57,32 @@ function CopyBlock({ code, label }: { code: string; label: string }) {
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
-    await navigator.clipboard.writeText(code);
-    setCopied(true);
     try {
-      posthog.capture("quickstart_copied", { tab: label });
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+      if (posthog.__loaded) {
+        posthog.capture("quickstart_copied", { tab: label });
+      }
+      setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Ignore analytics errors
+      // Ignore clipboard failures
     }
-    setTimeout(() => setCopied(false), 1800);
   }
 
   return (
-    <div className="relative rounded-xl border border-border bg-zinc-950 text-zinc-100">
-      <div className="flex items-center justify-between border-b border-zinc-800 px-4 py-2 text-xs text-zinc-400">
+    <div className="relative overflow-hidden rounded-xl border border-white/10 bg-zinc-950 text-zinc-100">
+      <div className="flex items-center justify-between border-b border-white/10 px-4 py-2 text-xs text-zinc-400">
         <span className="font-mono">{label}</span>
-        <Button
+        <Button1
           type="button"
           variant="ghost"
           size="sm"
           onClick={() => void handleCopy()}
-          className="h-7 gap-1.5 text-xs text-zinc-300 hover:bg-zinc-800 hover:text-white"
+          className="h-7 gap-1.5 text-xs font-medium text-zinc-300 hover:bg-zinc-800 hover:text-white"
         >
           {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}
           {copied ? "Copied" : "Copy"}
-        </Button>
+        </Button1>
       </div>
       <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed sm:text-sm">
         <code>{code}</code>
@@ -93,8 +95,8 @@ export function CodeQuickstart() {
   return (
     <Tabs defaultValue="signup" className="w-full">
       <TabsList>
-        <TabsTrigger value="signup">Next.js Sign-Up Check</TabsTrigger>
-        <TabsTrigger value="budget">AI Dollar Cap</TabsTrigger>
+        <TabsTrigger value="signup">Sign-up check</TabsTrigger>
+        <TabsTrigger value="budget">AI spend cap</TabsTrigger>
         <TabsTrigger value="curl">cURL</TabsTrigger>
       </TabsList>
 

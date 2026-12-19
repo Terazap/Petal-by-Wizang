@@ -15,13 +15,11 @@ export default async function BillingPage({ searchParams }: PageProps) {
   return (
     <ProtectedDashboard projectId={sp.projectId}>
       {({ user, usage, envStatus }) => (
-        <div className="space-y-6">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight text-white">
-              Billing &amp; Quotas
-            </h1>
+        <>
+          <div className="flex flex-col gap-1.5">
+            <h1 className="text-2xl font-semibold tracking-tight text-white">Billing</h1>
             <p className="text-sm text-zinc-400">
-              Global tax-handled checkouts powered by Dodo Payments. Upgrades raise your Cloudflare KV limit instantly.
+              Manage your plan and monthly usage. Taxes and invoices are handled at checkout.
             </p>
           </div>
           <BillingClient
@@ -32,7 +30,7 @@ export default async function BillingPage({ searchParams }: PageProps) {
             checkoutSuccess={sp.checkout === "success"}
             dodoConfigured={envStatus.dodo}
           />
-        </div>
+        </>
       )}
     </ProtectedDashboard>
   );

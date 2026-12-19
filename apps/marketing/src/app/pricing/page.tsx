@@ -1,9 +1,9 @@
 import { ArrowRight } from "lucide-react";
+import Button1 from "@/components/button-1";
+import Button10 from "@/components/button-10";
 import { Cta1 } from "@/components/ui/cta-1";
 import { Faq6, type FaqItem } from "@/components/ui/faq-06";
 import { Pricing1, type PricingPlan } from "@/components/ui/pricing-1";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { APP_URL } from "@/lib/config";
 
@@ -11,47 +11,47 @@ const PRICING_PLANS: PricingPlan[] = [
   {
     id: "free",
     title: "Free",
-    description: "Try Petal on a side project with zero card required.",
+    description: "Try Petal on a side project with no card required.",
     price: "$0",
     priceSuffix: "/month",
     features: [
-      { text: "2,500 edge checks / month" },
+      { text: "2,500 checks / month" },
       { text: "1 project" },
-      { text: "Disposable email + Gmail alias + MX checks" },
-      { text: "Per-user USD cap + burst rate limit" },
+      { text: "Disposable email, alias, and mail server checks" },
+      { text: "Per-user AI spend cap and burst limit" },
     ],
-    buttonText: "Start Free",
+    buttonText: "Start free",
     href: `${APP_URL}/sign-up`,
   },
   {
     id: "founding",
     title: "Founding Pass",
-    description: "Lock in Pro limits for 12 months with a single payment.",
+    description: "Pro limits for 12 full months with one payment.",
     price: "$49",
-    priceSuffix: "one-time (First 25)",
+    priceSuffix: "one-time",
     isPopular: true,
     features: [
-      { text: "50,000 edge checks / month for 12 months" },
+      { text: "50,000 checks / month for 12 months" },
       { text: "Up to 5 projects" },
-      { text: "All sign-up + budget rules" },
-      { text: "Direct founder setup help via email/X" },
+      { text: "All sign-up and AI spend rules" },
+      { text: "Direct setup support by email" },
     ],
-    buttonText: "$49 Pass",
+    buttonText: "Get Founding Pass",
     href: `${APP_URL}/billing?plan=founding`,
   },
   {
     id: "pro",
     title: "Pro",
-    description: "For launched AI apps with active free-trial sign-ups.",
+    description: "For launched AI apps with steady free-tier sign-ups.",
     price: "$19",
     priceSuffix: "/month",
     features: [
-      { text: "50,000 edge checks / month" },
-      { text: "5 projects" },
-      { text: "Live blocked feed & Dollars Saved stats" },
-      { text: "Priority email support" },
+      { text: "50,000 checks / month" },
+      { text: "Up to 5 projects" },
+      { text: "Blocked request log and savings summary" },
+      { text: "Email support" },
     ],
-    buttonText: "$19/mo",
+    buttonText: "Start Pro",
     href: `${APP_URL}/billing?plan=pro`,
   },
 ];
@@ -61,98 +61,87 @@ const PRICING_FAQS: FaqItem[] = [
     id: "scale-plan",
     question: "Need higher limits like Scale ($49/month)?",
     answer:
-      "Scale includes 250,000 edge checks/month, unlimited projects, custom thresholds per project, and priority onboarding directly inside the Petal billing console.",
+      "Scale includes 250,000 checks/month, unlimited projects, custom thresholds per project, and priority setup help.",
   },
   {
-    id: "dodo-tax",
-    question: "How does checkout & invoicing work?",
+    id: "tax-invoicing",
+    question: "How do taxes and invoices work?",
     answer:
-      "All checkouts, global tax/VAT compliance, and receipts are handled automatically via Dodo Payments. Cancel subscriptions anytime.",
+      "Taxes and receipts are handled automatically at checkout. You can cancel recurring plans anytime from your billing page.",
   },
   {
-    id: "hardening",
-    question: "What is included in Done-For-You Hardening ($299)?",
+    id: "setup-service",
+    question: "What is included in done-for-you setup ($299)?",
     answer:
-      "We wire Petal sign-up validation, per-user USD token caps, and emergency freeze thresholds directly into your Next.js AI app in 48 hours.",
+      "We wire sign-up checks, per-user AI dollar caps, and pause rules into your app within 48 hours.",
   },
 ];
 
 export default function PricingPage() {
   return (
-    <div className="mx-auto max-w-6xl space-y-16 px-4 py-16 sm:px-6 sm:py-24">
-      <div className="mx-auto max-w-2xl space-y-4 text-center">
-        <Badge
-          variant="outline"
-          className="border-primary/40 bg-primary/10 text-primary font-mono text-xs tracking-wider uppercase"
-        >
-          Simple, Predictable Pricing
-        </Badge>
-        <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
-          Pay less than <span className="text-primary">one drained API key.</span>
+    <div className="mx-auto max-w-6xl space-y-14 px-4 py-16 sm:px-6 sm:py-20">
+      <div className="mx-auto max-w-2xl space-y-3 text-center">
+        <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+          Simple pricing
         </h1>
-        <p className="text-lg text-zinc-400">
-          Global tax-handled checkouts powered by Dodo Payments. Cancel anytime.
+        <p className="text-base text-zinc-400 sm:text-lg">
+          Costs less than one drained API key. Taxes and receipts handled automatically at
+          checkout.
         </p>
       </div>
 
       <Pricing1 plans={PRICING_PLANS} />
 
-      <div className="mx-auto grid max-w-6xl gap-6 px-4 md:grid-cols-2 md:px-6">
-        <Card className="rounded-none border-white/10 bg-[#141418]">
-          <CardContent className="flex h-full flex-col justify-between gap-4 p-6">
+      <div className="mx-auto grid max-w-6xl gap-5 px-4 sm:px-6 md:grid-cols-2">
+        <Card className="rounded-2xl border-white/10 bg-[#141418]">
+          <CardContent className="flex h-full flex-col justify-between gap-5 p-6">
             <div>
               <h2 className="text-xl font-semibold text-white">Scale — $49/month</h2>
               <p className="mt-2 text-sm text-zinc-400">
-                For high-volume SaaS apps and multi-product teams needing 250,000 edge
-                checks/month and unlimited projects.
+                For growing apps and teams running multiple projects that need 250,000 monthly
+                checks and unlimited projects.
               </p>
             </div>
-            <Button
-              asChild
-              variant="outline"
-              className="w-fit rounded-none border-white/20 hover:bg-white/10"
-            >
-              <a href={`${APP_URL}/billing?plan=scale`}>
-                Choose Scale <ArrowRight className="ml-2 size-4" />
-              </a>
-            </Button>
+            <Button10
+              label="Choose Scale"
+              href={`${APP_URL}/billing?plan=scale`}
+              className="h-10 w-fit rounded-xl px-5"
+            />
           </CardContent>
         </Card>
 
-        <Card className="rounded-none border-white/10 bg-[#141418]">
-          <CardContent className="flex h-full flex-col justify-between gap-4 p-6">
+        <Card className="rounded-2xl border-white/10 bg-[#141418]">
+          <CardContent className="flex h-full flex-col justify-between gap-5 p-6">
             <div>
-              <h2 className="text-xl font-semibold text-white">
-                Need Done-For-You Hardening ($299)?
-              </h2>
+              <h2 className="text-xl font-semibold text-white">Done-for-you setup — $299</h2>
               <p className="mt-2 text-sm text-zinc-400">
-                We wire Petal, token caps, and rate limits directly into your Next.js AI app
-                in 48 hours.
+                We wire sign-up checks, per-user AI dollar caps, and rate limits directly into
+                your app in 48 hours.
               </p>
             </div>
-            <Button
-              asChild
-              className="bg-primary text-primary-foreground hover:bg-primary/90 w-fit rounded-none font-semibold"
-            >
+            <Button1 asChild className="h-10 w-fit rounded-xl px-5">
               <a href={`${APP_URL}/billing?plan=setup`}>
-                Request Setup <ArrowRight className="ml-2 size-4" />
+                Request setup
+                <ArrowRight className="ml-1.5 size-4" />
               </a>
-            </Button>
+            </Button1>
           </CardContent>
         </Card>
       </div>
 
-      <Faq6
-        badge="Billing FAQ"
-        title="Pricing details"
-        faqs={PRICING_FAQS}
-      />
+      <div className="px-4 sm:px-6">
+        <Faq6
+          title="Billing details"
+          subtitle="Everything to know about plans, upgrades, and cancellation."
+          faqs={PRICING_FAQS}
+        />
+      </div>
 
       <div className="flex justify-center">
         <Cta1
           title="Start protecting your free tier today"
-          description="2,500 monthly edge checks free forever, zero card required."
-          buttonText="Get Free API Key"
+          description="2,500 checks free every month. No card required."
+          buttonText="Get free API key"
           buttonLink={`${APP_URL}/sign-up`}
           buttonIcon={<ArrowRight className="size-4" />}
         />

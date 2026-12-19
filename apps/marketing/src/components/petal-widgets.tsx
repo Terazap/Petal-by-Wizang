@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Button1 from "@/components/button-1";
 import Notification4 from "@/components/ui/notification-4";
 import { ApiUsageWidget } from "@/components/ui/widget-1";
 import {
@@ -13,8 +14,8 @@ import { APP_URL } from "@/lib/config";
 
 const PETAL_EXPENSE_CHANNELS: SalesChannel[] = [
   { key: "food", label: "Disposable", color: "#a3ff12" },
-  { key: "drink", label: "+Alias", color: "#38bdf8" },
-  { key: "grocery", label: "Loop Burst", color: "#f97316" },
+  { key: "drink", label: "Alias", color: "#38bdf8" },
+  { key: "grocery", label: "Rate burst", color: "#f97316" },
   { key: "shopping", label: "Invalid MX", color: "#f43f5e" },
 ];
 
@@ -39,39 +40,29 @@ export function PetalWidgetsSection() {
     >
       <div className="mx-auto max-w-6xl space-y-12 px-4 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
-          <div className="text-primary mb-4 inline-flex items-center font-mono text-xs font-bold tracking-widest uppercase">
-            <span className="mr-2 opacity-70">{"//"}</span>
-            DASHBOARD WIDGETS PREVIEW
-          </div>
-          <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-5xl">
-            Track quotas, <span className="text-primary">daily savings</span> &amp; alerts
+          <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            What you see in your dashboard
           </h2>
-          <p className="mt-4 text-sm text-zinc-400 sm:text-base">
-            Every blocked burner account and capped token burst is metered cleanly
-            inside your Petal project dashboard.
+          <p className="mt-3 text-sm text-zinc-400 sm:text-base">
+            Sample project view showing monthly check usage, AI spend avoided, and recent blocks.
           </p>
         </div>
 
-        <div className="grid items-start justify-items-center gap-8 lg:grid-cols-3">
+        <div className="grid items-start justify-items-center gap-6 lg:grid-cols-3">
           <ApiUsageWidget
-            title="Edge Check Quota"
-            limitValue="50,000"
-            progressLabel="Monthly Pro & Founding Limit"
-            progressValue={45.23}
-            usedLabel="Checked"
-            usedValue="22,615"
+            title="Monthly checks"
+            progressLabel="Sample plan usage"
+            usedLabel="Used"
             remainingLabel="Remaining"
-            remainingValue="27,385"
-            buttonText="Claim Founding Pass"
-            planOptions={["Founding", "Pro", "Scale", "Free"]}
-            defaultPlan="Founding"
+            buttonText="Upgrade"
+            defaultPlan="Pro"
             onAction={() => router.push("/pricing")}
           />
 
           <SalesBreakdownWidget
-            title="Blocked Trial Spend ($)"
-            subtitle="Last 7 days prevented AI key drain"
-            actionLabel="Open App"
+            title="AI spend avoided ($)"
+            subtitle="Sample 7-day breakdown"
+            actionLabel="Open app"
             data={PETAL_EXPENSE_DATA}
             channels={PETAL_EXPENSE_CHANNELS}
             onActionClick={() => {
@@ -81,20 +72,21 @@ export function PetalWidgetsSection() {
 
           {showAlerts ? (
             <Notification4
-              title="Live Edge Alerts"
-              countLabel="5 new"
+              title="Recent blocks"
               onDismiss={() => setShowAlerts(false)}
             />
           ) : (
             <div className="flex w-full max-w-sm flex-col items-center justify-center gap-3 rounded-3xl border border-white/10 bg-[#141418] p-8 text-center">
-              <p className="text-sm text-zinc-400">Live alert stream minimized.</p>
-              <button
+              <p className="text-sm text-zinc-400">Recent blocks hidden.</p>
+              <Button1
                 type="button"
+                variant="outline"
+                size="sm"
                 onClick={() => setShowAlerts(true)}
-                className="border-primary/40 text-primary hover:bg-primary/10 rounded-full border px-4 py-1.5 font-mono text-xs font-semibold uppercase"
+                className="rounded-lg border-white/15 bg-black/40 text-white hover:bg-white/10"
               >
-                Restore Alerts
-              </button>
+                Show recent blocks
+              </Button1>
             </div>
           )}
         </div>

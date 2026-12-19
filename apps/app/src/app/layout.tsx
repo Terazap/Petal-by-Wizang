@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Geist, Geist_Mono } from "next/font/google";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { isClerkConfigured } from "@/lib/auth";
 import "./globals.css";
 
@@ -17,9 +18,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Petal Console — Edge Trial & AI Token Shield",
+  title: "Petal Dashboard",
   description:
-    "Manage Petal edge rules, SHA-256 API keys, live blocked sign-up logs, and Dodo Payments quotas.",
+    "Manage projects, API keys, sign-up and AI spend rules, activity logs, and billing.",
 };
 
 export default function RootLayout({
@@ -32,7 +33,9 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full bg-[#101010] text-zinc-100">{children}</body>
+      <body className="min-h-full bg-sidebar text-foreground">
+        <TooltipProvider>{children}</TooltipProvider>
+      </body>
     </html>
   );
 

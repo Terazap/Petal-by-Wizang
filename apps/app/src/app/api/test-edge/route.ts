@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
     const data = await res.json();
     if (!res.ok) {
       return NextResponse.json(
-        { error: data?.error || "Edge check failed." },
+        { error: data?.error || "Check failed. Please try again." },
         { status: res.status }
       );
     }
@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     Sentry.captureException(err);
     return NextResponse.json(
-      { error: "Could not reach Petal Cloudflare Worker." },
+      { error: "Could not reach the check service. Please try again." },
       { status: 502 }
     );
   }

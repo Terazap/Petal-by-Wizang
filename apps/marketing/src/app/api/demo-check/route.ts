@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
     const data = await res.json();
     if (!res.ok) {
       return NextResponse.json(
-        { error: data?.error || "Edge check failed." },
+        { error: data?.error || "Check failed. Please try again." },
         { status: res.status }
       );
     }
@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     Sentry.captureException(error);
     return NextResponse.json(
-      { error: "Could not reach Petal edge checker." },
+      { error: "Could not reach the email checker. Please try again." },
       { status: 502 }
     );
   }

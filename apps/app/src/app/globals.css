@@ -4,26 +4,37 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #101010;
-  --foreground: #fafafa;
-  --card: #141418;
-  --card-foreground: #fafafa;
-  --popover: #141418;
-  --popover-foreground: #fafafa;
+  --radius: 0.625rem;
+  --background: #17171a;
+  --foreground: #f4f4f5;
+  --card: #1d1d21;
+  --card-foreground: #f4f4f5;
+  --card-hover: #242429;
+  --popover: #1d1d21;
+  --popover-foreground: #f4f4f5;
   --primary: #a3ff12;
   --primary-foreground: #09090b;
-  --secondary: #1b1b20;
-  --secondary-foreground: #fafafa;
-  --muted: #18181d;
+  --secondary: #222227;
+  --secondary-foreground: #f4f4f5;
+  --muted: #222227;
   --muted-foreground: #a1a1aa;
-  --accent: #1f2912;
-  --accent-foreground: #a3ff12;
+  --accent: #27272d;
+  --accent-foreground: #f4f4f5;
   --destructive: #ef4444;
   --destructive-foreground: #fafafa;
-  --border: #27272e;
-  --input: #27272e;
+  --border: rgba(255, 255, 255, 0.09);
+  --input: rgba(255, 255, 255, 0.14);
   --ring: #a3ff12;
-  --radius: 0.625rem;
+  --sidebar: #111113;
+  --sidebar-foreground: #f4f4f5;
+  --sidebar-primary: #a3ff12;
+  --sidebar-primary-foreground: #09090b;
+  --sidebar-accent: #232328;
+  --sidebar-accent-foreground: #f4f4f5;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-ring: #a3ff12;
+  --sidebar-muted: #71717a;
+  --sidebar-muted-foreground: #a1a1aa;
 }
 
 @theme inline {
@@ -31,6 +42,7 @@
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-card-hover: var(--card-hover);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
@@ -46,6 +58,14 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -55,7 +75,18 @@
 }
 
 body {
-  background: var(--background);
+  background: var(--sidebar);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+.no-scrollbar,
+.no-scrollbar * {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar,
+.no-scrollbar *::-webkit-scrollbar {
+  display: none;
 }

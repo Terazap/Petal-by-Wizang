@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Petal — Stop Fake Free Trials & Drained AI Keys",
+  title: "Petal — Stop fake free trials and runaway AI bills",
   description:
-    "Block throwaway emails, Gmail +alias multi-accounting, and runaway LLM token loops at the Cloudflare edge in 5 minutes.",
+    "Block disposable emails, Gmail alias tricks, and per-user AI overspend with two simple API calls.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

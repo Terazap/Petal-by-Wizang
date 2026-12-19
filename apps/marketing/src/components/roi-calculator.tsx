@@ -9,31 +9,33 @@ export function RoiCalculator() {
   const [monthlySignups, setMonthlySignups] = useState(1500);
   const [costPerFreeUser, setCostPerFreeUser] = useState(0.35);
 
-  // Industry baseline: ~1 in 6 (16.7%) free AI sign-ups are repeat trial abusers.
+  // Baseline estimate: roughly 1 in 6 free sign-ups are repeat trial attempts.
   const estimatedAbusers = Math.round(monthlySignups / 6);
   const monthlySaved = estimatedAbusers * costPerFreeUser;
   const annualSaved = monthlySaved * 12;
 
   function trackInteraction() {
     try {
-      posthog.capture("roi_calculator_adjusted", {
-        monthlySignups,
-        costPerFreeUser,
-      });
+      if (posthog.__loaded) {
+        posthog.capture("roi_calculator_adjusted", {
+          monthlySignups,
+          costPerFreeUser,
+        });
+      }
     } catch {
       // Ignore analytics errors
     }
   }
 
   return (
-    <Card className="border-white/10 bg-[#101016]/90 shadow-xl shadow-black/40">
+    <Card className="rounded-2xl border-white/10 bg-[#141418]">
       <CardHeader>
-        <CardTitle className="text-xl text-white">
-          How much are fake free trials costing you?
+        <CardTitle className="text-xl font-semibold text-white">
+          What are fake free trials costing you?
         </CardTitle>
         <CardDescription className="text-zinc-400">
-          If roughly 1 in 6 free sign-ups comes from throwaway emails or Gmail +aliases, here is
-          what Petal saves you every month.
+          Move the sliders to estimate what you save if 1 in 6 free sign-ups comes from a
+          throwaway inbox or Gmail alias.
         </CardDescription>
       </CardHeader>
 
@@ -41,8 +43,10 @@ export function RoiCalculator() {
         <div className="space-y-6">
           <div className="space-y-3">
             <div className="flex items-center justify-between text-sm">
-              <span className="font-medium">Monthly free sign-ups</span>
-              <span className="font-mono font-semibold">{monthlySignups.toLocaleString()}</span>
+              <span className="font-medium text-zinc-200">Monthly free sign-ups</span>
+              <span className="font-mono font-semibold text-white">
+                {monthlySignups.toLocaleString()}
+              </span>
             </div>
             <Slider
               value={[monthlySignups]}
@@ -57,8 +61,10 @@ export function RoiCalculator() {
 
           <div className="space-y-3">
             <div className="flex items-center justify-between text-sm">
-              <span className="font-medium">AI / API cost per free trial user</span>
-              <span className="font-mono font-semibold">${costPerFreeUser.toFixed(2)}</span>
+              <span className="font-medium text-zinc-200">AI cost per free user</span>
+              <span className="font-mono font-semibold text-white">
+                ${costPerFreeUser.toFixed(2)}
+              </span>
             </div>
             <Slider
               value={[Math.round(costPerFreeUser * 100)]}
@@ -72,25 +78,29 @@ export function RoiCalculator() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-border bg-muted/40 p-6 space-y-4">
+        <div className="space-y-4 rounded-xl border border-white/10 bg-black/40 p-6">
           <div>
-            <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              Estimated Monthly Money Saved
+            <div className="text-xs font-medium text-zinc-400">
+              Estimated monthly savings
             </div>
-            <div className="mt-1 font-mono text-4xl font-bold tracking-tight text-foreground">
+            <div className="mt-1 font-mono text-4xl font-semibold tracking-tight text-white">
               ${monthlySaved.toFixed(0)}
-              <span className="text-base font-normal text-muted-foreground">/mo</span>
+              <span className="text-base font-normal text-zinc-400">/mo</span>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 border-t border-border pt-4 text-sm">
+          <div className="grid grid-cols-2 gap-4 border-t border-white/10 pt-4 text-sm">
             <div>
-              <div className="text-xs text-muted-foreground">Fake trials blocked</div>
-              <div className="font-mono font-semibold">{estimatedAbusers.toLocaleString()}/mo</div>
+              <div className="text-xs text-zinc-400">Repeat trials stopped</div>
+              <div className="font-mono font-semibold text-zinc-100">
+                {estimatedAbusers.toLocaleString()}/mo
+              </div>
             </div>
             <div>
-              <div className="text-xs text-muted-foreground">Yearly savings</div>
-              <div className="font-mono font-semibold">${annualSaved.toFixed(0)}/yr</div>
+              <div className="text-xs text-zinc-400">Yearly savings</div>
+              <div className="font-mono font-semibold text-zinc-100">
+                ${annualSaved.toFixed(0)}/yr
+              </div>
             </div>
           </div>
         </div>
