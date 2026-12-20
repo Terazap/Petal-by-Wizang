@@ -6,8 +6,8 @@ export function Footer() {
     <Footer10
       brandName="Petal"
       copyright="© 2026 Petal by Wizang. All rights reserved."
-      contactEmail="support@petal.wizang.com"
-      contactEmailHref="mailto:support@petal.wizang.com"
+      contactEmail="ideopark.help@gmail.com"
+      contactEmailHref="mailto:ideopark.help@gmail.com"
       bannerHeading="Stop paying for fake free trials and bot traffic."
       bannerCtaLabel="Get free API key"
       bannerCtaHref={`${APP_URL}/sign-up`}

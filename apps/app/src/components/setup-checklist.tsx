@@ -1,4 +1,5 @@
-import { AlertTriangle, CheckCircle2, CircleDashed, ShieldCheck } from "lucide-react";
+import Image from "next/image";
+import { AlertTriangle, CheckCircle2, CircleDashed } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import type { EnvHealthStatus } from "@/lib/dashboard-data";
 
@@ -34,10 +35,14 @@ export function SetupChecklist({ envStatus }: { envStatus: EnvHealthStatus }) {
     <div className="mx-auto flex min-h-screen max-w-2xl flex-col justify-center px-4 py-16">
       <Card className="border-white/10 bg-[#141418]">
         <CardHeader className="space-y-3">
-          <div className="flex items-center gap-2.5">
-            <span className="bg-primary text-primary-foreground flex size-9 items-center justify-center rounded-lg">
-              <ShieldCheck className="size-5" />
-            </span>
+          <div className="flex items-center gap-3">
+            <Image
+              src="/brand/petal-mark.svg"
+              alt="Petal"
+              width={28}
+              height={35}
+              className="h-8 w-auto shrink-0"
+            />
             <div>
               <CardTitle className="text-xl text-white">Petal Console Setup</CardTitle>
               <CardDescription className="text-zinc-400">

@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Command, Menu, ShieldCheck, User } from "lucide-react";
+import { ArrowUpRight, Command, Menu, User } from "lucide-react";
 import Button1 from "@/components/button-1";
 import {
   Accordion,
@@ -28,9 +29,14 @@ export function Navigation5() {
       <div className="mx-auto flex max-w-6xl items-center justify-center px-4 sm:px-6">
         <div className="flex h-15 w-full max-w-5xl items-center justify-between gap-2 rounded-full border border-white/10 bg-[#141418]/90 pr-3 shadow-lg backdrop-blur-xl">
           <Link href="/" className="flex items-center gap-2.5 pr-4 pl-4">
-            <div className="text-primary border-primary/30 bg-primary/10 flex h-8 w-8 items-center justify-center rounded-full border">
-              <ShieldCheck className="size-4" />
-            </div>
+            <Image
+              src="/brand/petal-mark.svg"
+              alt="Petal"
+              width={24}
+              height={30}
+              className="h-6 w-auto"
+              priority
+            />
             <span className="text-lg font-semibold tracking-tight text-white">
               Petal
             </span>
@@ -240,10 +246,14 @@ export function Navigation5() {
                   side="right"
                   className="flex w-[300px] flex-col gap-6 border-white/10 bg-[#101010] p-6 text-white"
                 >
-                  <div className="flex items-center gap-2">
-                    <div className="text-primary border-primary/30 bg-primary/10 flex h-8 w-8 items-center justify-center rounded-full border">
-                      <ShieldCheck className="size-4" />
-                    </div>
+                  <div className="flex items-center gap-2.5">
+                    <Image
+                      src="/brand/petal-mark.svg"
+                      alt="Petal"
+                      width={24}
+                      height={30}
+                      className="h-6 w-auto"
+                    />
                     <span className="text-lg font-semibold text-white">Petal</span>
                   </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { type CSSProperties, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { UserButton } from "@clerk/nextjs";
@@ -15,7 +16,6 @@ import {
   LayoutDashboard,
   Lock,
   Plus,
-  ShieldCheck,
   SlidersHorizontal,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -205,9 +205,14 @@ export function AppShell({
       <Sidebar className="h-full border-none bg-sidebar">
         <SidebarHeader className="flex-row items-center justify-between gap-2 px-4 pt-6 pb-0">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="bg-primary text-primary-foreground flex size-7 items-center justify-center rounded-lg">
-              <ShieldCheck className="size-4" />
-            </span>
+            <Image
+              src="/brand/petal-mark.svg"
+              alt="Petal"
+              width={23}
+              height={28}
+              className="h-6 w-auto"
+              priority
+            />
             <span className="text-lg font-semibold tracking-tight text-white">Petal</span>
           </Link>
         </SidebarHeader>
@@ -423,9 +428,21 @@ export function AppShell({
               {children}
             </div>
 
-            <footer className="mx-auto flex w-full max-w-4xl flex-wrap items-center justify-between gap-3 border-t border-white/8 px-4 py-6 text-xs text-zinc-500 md:px-8">
-              <span>© 2026 Petal by Wizang. All rights reserved.</span>
+            <footer className="mx-auto flex w-full max-w-4xl flex-wrap items-center justify-between gap-4 border-t border-white/8 px-4 py-6 text-xs text-zinc-500 md:px-8">
+              <div className="flex flex-wrap items-center gap-3">
+                <Image
+                  src="/brand/petal-wordmark-dark.png"
+                  alt="Petal by Wizang"
+                  width={1106}
+                  height={386}
+                  className="h-6 w-auto"
+                />
+                <span>© 2026 Petal by Wizang. All rights reserved.</span>
+              </div>
               <div className="flex items-center gap-4">
+                <a href="mailto:ideopark.help@gmail.com" className="hover:text-zinc-300">
+                  Support
+                </a>
                 <a href={`${marketingUrl}/docs`} className="hover:text-zinc-300">
                   Docs
                 </a>

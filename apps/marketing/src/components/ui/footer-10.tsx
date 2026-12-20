@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { FaArrowRight } from "react-icons/fa6";
 import { Input } from "@/components/ui/input";
@@ -35,8 +36,8 @@ export function Footer10({
   bannerCtaLabel = "Get free API key",
   bannerCtaHref = "/docs",
   contactLabel = "Email",
-  contactEmail = "support@petal.wizang.com",
-  contactEmailHref = "mailto:support@petal.wizang.com",
+  contactEmail = "ideopark.help@gmail.com",
+  contactEmailHref = "mailto:ideopark.help@gmail.com",
   description = "Disposable email checks, Gmail alias matching, and per-user AI spend caps in two API calls.",
   newsletterPlaceholder = "Get product updates",
   onSubscribe,
@@ -151,8 +152,16 @@ export function Footer10({
             </div>
           </div>
 
-          <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-white/10 px-6 pt-6 text-xs text-zinc-500 sm:flex-row sm:items-center sm:px-10">
-            <span className="font-medium text-zinc-300">{brandName}</span>
+          <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/10 px-6 pt-6 text-xs text-zinc-500 sm:flex-row sm:items-center sm:px-10">
+            <Link href="/" className="inline-flex items-center" aria-label={brandName}>
+              <Image
+                src="/brand/petal-wordmark-dark.png"
+                alt="Petal by Wizang"
+                width={1106}
+                height={386}
+                className="h-7 w-auto"
+              />
+            </Link>
             <span>{copyright}</span>
           </div>
         </div>
